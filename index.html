@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Collection Dashboard</title>
+    <style>
+        :root {
+            --accent: #06b6d4;
+            --light: #f8fafc;
+            --text-muted: #6b7280;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--light);
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px;
+        }
+ .header-section {
+    background: linear-gradient(135deg, #e0f7fa, #f8fafc);
+    border: 2px solid #06b6d4;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin: 1.5rem auto;
+    text-align: center;
+    width: 90%;
+    max-width: 900px;
+  }
+
+  .header-section h1 {
+    color: #06b6d4;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 2px rgba(6, 182, 212, 0.3);
+  }
+
+  .header-section p {
+    color: #334155;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .top-bar {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .top-bar input {
+    padding: 10px 15px;
+    width: 300px;
+    border: 2px solid #06b6d4;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(6, 182, 212, 0.25);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .top-bar input:focus {
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+  }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-top: 0;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            outline: none;
+            width: 240px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: left;
+        }
+
+        th {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .open-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .copy-btn {
+            background: #e2e8f0;
+        }
+
+        .section-row {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        footer {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        @media (max-width: 640px) {
+
+            th:nth-child(3),
+            td:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+  <div class="header-section">
+  <h1>🚀 Navantra Global Solutions Pvt. Ltd.</h1>
+  <p>
+    Building the future of digital presence for <strong>MPGIN College</strong> —  
+    collect, organize, and manage every website asset from one smart dashboard.
+  </p>
+</div>
+    <div class="container">
+        <div class="top-bar">
+            <input id="search" placeholder="🔍 Search field..." />
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Field Name</th>
+                    <th>Form Link</th>
+                    <th>Drive Link</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+
+        <footer>Tip: Click “Open” to view or “Copy” to copy the link.</footer>
+    </div>
+
+    <script>
+        const sections = {
+            "Home Page": [
+                { name: "Home Page", form: " https://forms.gle/1RVCjjNyH7nDt4hp6", drive: "https://drive.google.com/drive/folders/1G-TtgE8tkP7BxI1YPl7cXVLBMQ0_m9Me?usp=sharing" },
+                { name: "Testimonia 1", form: " https://forms.gle/FtYHEUzH1R3KPg3a7", drive: "" },
+                { name: "Testimonial 2", form: "https://forms.gle/Mp4trkfQxq8W1Kgz7", drive: "" },
+
+            ],
+            "About Us": [
+                { name: "About MIGI Nanded", form: "https://forms.gle/N7CxaWhbYC1oamhZ7", drive: "" },
+                { name: "Management Message", form: "https://forms.gle/mLr6hBNPF4yxBowp9", drive: "" },
+                { name: "Principal’s Message", form: "https://forms.gle/LdeDQ5ymCrC8jYD26", drive: "" },
+                { name: "Governing Body", form: "https://forms.gle/M36wKRsT61nrtDbJ7", drive: "" },
+                { name: "Accreditation & Affiliations", form: "https://forms.gle/uSb1auFY38yscCbH6", drive: "" }
+            ],
+            "Academics": [
+                { name: "Departments", form: "https://forms.gle/uzgZ9AMPWZp2cFMU7", drive: "" },
+                { name: "Programs Offered", form: "https://forms.gle/xByjc7R49gfynFE66", drive: "" },
+                { name: "Academic Calendar", form: "https://forms.gle/heQYKJZ2WRSHT1M26", drive: "" },
+                { name: "Syllabus & Curriculum", form: "https://forms.gle/tPGDaqghrqhwPAYdA", drive: "" }
+            ],
+            "Admissions": [
+                { name: "Admission Process", form: "https://forms.gle/Fwex6825xPZkkgH46", drive: "" },
+                { name: "Eligibility Criteria", form: "https://forms.gle/LgFHDBvmHGMrV7KK6", drive: "" },
+                { name: "Apply Online", form: "https://forms.gle/ySK6JvcmA4xQNBhF8", drive: "" },
+                { name: "Fee Structure", form: "https://forms.gle/i3dxVxrE868MP1pA7", drive: "" },
+                { name: "Scholarships", form: "https://forms.gle/rjxHDe17B9yLbd3R8", drive: "" },
+                { name: "Brochures PDF", form: "", drive: "https://drive.google.com/drive/folders/14zRA7QCjik3En7_lDk3Gpgedkl4v96oJ" },
+                { name: "Forms", form: "https://forms.gle/QKYvDCqQ9XfvKPdH7", drive: "" }
+            ],
+            "Departments": [
+                { name: "Engineering", form: "https://forms.gle/Um4MBGTyFXUaEMkb7", drive: "https://docs.google.com/document/d/1V8KsXrY3y-1y7aeu6d9v7dpFoyrxUNntWVBlg8-DVgU/edit" },
+                { name: "Polytechnic", form: "https://forms.gle/Um4MBGTyFXUaEMkb7", drive: "https://docs.google.com/document/d/14DtHooNL2EpMtlfF4pIgjkGBTLCl9dDcYuiaggF3NeU/edit" },
+                { name: "Management (MBA)", form: "https://forms.gle/Um4MBGTyFXUaEMkb7", drive: "https://docs.google.com/document/d/17tEFCgVQsp1OBbZ8CTOeKJGdlOleQNLyZmN5__pMmus/edit" }
+            ],
+            "Facilities": [
+                { name: "Library", form: "https://forms.gle/ebHQTrnwaPd9EQqx8", drive: "https://drive.google.com/drive/folders/1VB-GXZtH7yOW74EvYDD1SrN9uofhfhgj" },
+                { name: "Laboratories", form: "https://forms.gle/95GKwwxxPVWdBz7r8", drive: "" },
+                { name: "Hostel", form: "https://forms.gle/Ahq6KAsDa5agRnU78", drive: "https://drive.google.com/drive/folders/1KoH_hzFppDt3PBmrNt4RPrgcjJ_XlJxC" },
+                { name: "Transport", form: "https://forms.gle/s7a9uKegKAZHwfAH9", drive: "https://drive.google.com/drive/folders/1l0w2bNQNgzOatqGTaHKryXmm0NgGPHLJ" },
+                { name: "Canteen", form: "https://forms.gle/dSNbEHZFc6rQwB146", drive: "https://drive.google.com/drive/folders/1RaCNanhUtv-xrB8lLvEo5Hn6COOORYyE" },
+                { name: "Sports & Gym", form: "https://forms.gle/x45oiY68GQwUHVXX7", drive: "https://drive.google.com/drive/folders/1DBdL6SiVjQWbFvLtRWUdcNlZ3atwpTPX" },
+                { name: "Medical Center", form: "https://forms.gle/RDbwsaiL6Gp6EKYg8", drive: "https://drive.google.com/drive/folders/1JhFhDUA0EGcV3GluHka57d7GVyb-DZMd" }
+            ],
+            "Placements": [
+                { name: "Placement Overview", form: "https://docs.google.com/document/d/1WkPAuEcJsrxasC4RE69OY-O1MifxGhbXrlMZW3kcS5I/edit", drive: "" },
+                { name: "Recruiters", form: "https://docs.google.com/document/d/1Y-y1ac3gylK_H1aVyNO5QhdNzsexZWUIjF2bgFySCeE/edit", drive: "" },
+                { name: "Training & Internship", form: "https://docs.google.com/document/d/1iOKKYNemErvaUPKLRMxqd-DTOu_HtGwsQdv85RwhmsQ/edit", drive: "" },
+                { name: "Placement Statistics", form: "https://docs.google.com/document/d/1TIpVMLUfYfuHbzs6_EBm-TPuSlF10u5VNtERbCGlqFs/edit", drive: "" }
+            ],
+            "Research & Innovation": [
+                { name: "Projects", form: "https://docs.google.com/document/d/1Npta27_EjxTRfQQHgUmCr-iYdsprYWzges-0y1hyJGA/edit", drive: "" },
+                { name: "Publications", form: "https://docs.google.com/document/d/11Ar7NQmePVQTl1DcC--6dy9z8epWt1IdtnFmlFMlO7g/edit", drive: "" },
+                { name: "Collaborations", form: "https://docs.google.com/document/d/14IRrhvK4fncuhvVybkwSA0Kl7j_-gdQBHt_TCtn8_6Q/edit", drive: "" },
+                { name: "Patents", form: "https://docs.google.com/document/d/1ngOBZgju22B8yE1CuGg647WS8QKsBf4dyYELtvRjUM8/edit", drive: "" }
+            ],
+            "Events & News": [
+                { name: "College Events", form: "https://docs.google.com/document/d/19-wxpA6HCTzI7mBt5B7_cfO10Hl5Q8hzpwisFNSGzwE/edit", drive: "" },
+                { name: "Workshops & Seminars", form: "https://docs.google.com/document/d/1oJ5ZVnGkqp5THzCJy2bmAEMyW9NA3d2Tr_QGlRv2DZU/edit", drive: "" },
+                { name: "Announcements", form: "https://docs.google.com/document/d/1vkudjqa8nartkR0C_vyPnPwab7i5kMgJYjYqcAG4VMk/edit", drive: "" },
+                { name: "Gallery", form: "https://docs.google.com/document/d/1mwxb5FEbeHQB0ez_k4uIZPwZ2zbidBNKYMQ9Ls7diwQ/edit", drive: "" }
+            ],
+            "Contact Us": [
+                { name: "Contact Info", form: "https://docs.google.com/document/d/1YxmMJ2Fie71FpwoKdODnNAXU7BBc_WNX3bogQSo95Qs/edit", drive: "" },
+                { name: "Enquiry Form", form: "https://docs.google.com/document/d/1TcriX7dDt9O7c5MTu9fqhF-sKgqiJ6j9YUgJzo_Mly8/edit", drive: "" }
+            ]
+        };
+
+        const tableBody = document.getElementById("tableBody");
+        const search = document.getElementById("search");
+
+        function renderRows(filter = "") {
+            tableBody.innerHTML = "";
+            let counter = 1;
+            Object.entries(sections).forEach(([section, items]) => {
+                // Filter matching
+                const filtered = items.filter(row =>
+                    row.name.toLowerCase().includes(filter) ||
+                    row.form.toLowerCase().includes(filter) ||
+                    row.drive.toLowerCase().includes(filter)
+                );
+                if (filtered.length === 0) return;
+
+                // Section heading
+                const sectionRow = document.createElement("tr");
+                sectionRow.innerHTML = `<td colspan="4" class="section-row">${section}</td>`;
+                tableBody.appendChild(sectionRow);
+
+                filtered.forEach((row) => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+            <td>${counter++}</td>
+            <td>${row.name}</td>
+            <td>
+              <button class="open-btn" data-url="${row.form}">Open</button>
+              <button class="copy-btn" data-copy="${row.form}">Copy</button>
+            </td>
+            <td>
+              <button class="open-btn" data-url="${row.drive}">Open</button>
+              <button class="copy-btn" data-copy="${row.drive}">Copy</button>
+            </td>
+          `;
+                    tableBody.appendChild(tr);
+                });
+            });
+
+            document.querySelectorAll(".open-btn").forEach(btn => {
+                btn.onclick = () => window.open(btn.dataset.url, "_blank");
+            });
+            document.querySelectorAll(".copy-btn").forEach(btn => {
+                btn.onclick = async () => {
+                    await navigator.clipboard.writeText(btn.dataset.copy);
+                    btn.textContent = "Copied!";
+                    btn.style.background = "#a7f3d0";
+                    setTimeout(() => {
+                        btn.textContent = "Copy";
+                        btn.style.background = "#e2e8f0";
+                    }, 1000);
+                };
+            });
+        }
+
+        search.addEventListener("input", e => {
+            renderRows(e.target.value.toLowerCase());
+        });
+
+        renderRows();
+    </script>
+</body>
+
+</html>
